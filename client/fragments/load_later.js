@@ -1,16 +1,24 @@
 /* REPLACE
-var asm ?= ?createWasm\(\);
+\(async function\(\)\{function receiveInstance
 */
-if (wasmBinaryFile && isDataURI(wasmBinaryFile)) var asm = createWasm();
-else var asm = null;
+async function createWasm(){function receiveInstance
 
 /* REPLACE
-var wasmExports ?= ?createWasm\(\);
+\}\)\(\)\.then\(\(\) ?=?> ?run\(\)\);
 */
-if (wasmBinaryFile && isDataURI(wasmBinaryFile)) var wasmExports = createWasm();
-else var wasmExports = null;
+} createWasm().then(() => run());
 
 /* REPLACE
-run\(\);\n\n
+createWasm\(\)\.then\(\(\) ?=?> ?run\(\)\);
 */
-if (wasmBinaryFile && isDataURI(wasmBinaryFile)) run();
+var wasm_started = false;
+function start_wasm() {
+  if (wasm_started) return;
+  wasm_started = true;
+  createWasm().then(() => run());
+}
+var _embedded_wasm = findWasmBinary();
+if (typeof _embedded_wasm !== "string") {
+  wasmBinaryFile = _embedded_wasm;
+  start_wasm();
+}

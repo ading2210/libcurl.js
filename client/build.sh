@@ -25,7 +25,7 @@ WASM_FILE="$OUT_DIR/libcurl.wasm"
 if [ ! -d "$EMSDK_DIR" ]; then
   tools/get_emsdk.sh
 fi
-#source "$EMSDK_DIR/emsdk_env.sh"
+source "$EMSDK_DIR/emsdk_env.sh"
 
 #check last used emscripten version
 CURRENT_EMCC_VER="$(emcc --version)"
@@ -44,9 +44,9 @@ done
 EXPORTED_FUNCS="${EXPORTED_FUNCS:1}"
 
 #compile options
-RUNTIME_METHODS="addFunction,removeFunction,allocate,ALLOC_NORMAL"
+RUNTIME_METHODS="addFunction,removeFunction,UTF8ToString,stringToNewUTF8,HEAPU8"
 COMPILER_OPTIONS=(-o "$MODULE_FILE" -lcurl -lmbedtls -lmbedcrypto -lmbedx509 -lcjson -lz -lbrotlidec -lbrotlicommon -lnghttp2 -I "$INCLUDE_DIR" -L "$LIB_DIR")
-EMSCRIPTEN_OPTIONS=(-lwebsocket.js "-sENVIRONMENT=worker,web" -sASSERTIONS=1 -sLLD_REPORT_UNDEFINED -sALLOW_TABLE_GROWTH -sALLOW_MEMORY_GROWTH -sNO_EXIT_RUNTIME "-sEXPORTED_FUNCTIONS=$EXPORTED_FUNCS" "-sEXPORTED_RUNTIME_METHODS=$RUNTIME_METHODS")
+EMSCRIPTEN_OPTIONS=(-lwebsocket.js "-sENVIRONMENT=worker,web" -sASSERTIONS=1 -sALLOW_TABLE_GROWTH -sALLOW_MEMORY_GROWTH -sEXIT_RUNTIME=0 -sMIN_CHROME_VERSION=85 -sMIN_FIREFOX_VERSION=79 -sMIN_SAFARI_VERSION=150000 "-sEXPORTED_FUNCTIONS=$EXPORTED_FUNCS" "-sEXPORTED_RUNTIME_METHODS=$RUNTIME_METHODS")
 
 #clean output dir
 rm -rf "$OUT_DIR"
@@ -79,7 +79,7 @@ if [[ "$*" == *"asan"* ]]; then
 fi
 
 if [[ "$*" == *"single_file"* ]]; then
-  EMSCRIPTEN_OPTIONS=(-sSINGLE_FILE "${EMSCRIPTEN_OPTIONS[@]}")
+  EMSCRIPTEN_OPTIONS=(-sSINGLE_FILE -sSINGLE_FILE_BINARY_ENCODE=0 "${EMSCRIPTEN_OPTIONS[@]}")
   OUT_FILE="$OUT_DIR/libcurl_full.js"
   ES6_FILE="$OUT_DIR/libcurl_full.mjs"
   echo "note: building as a single js file"
@@ -110,7 +110,6 @@ sed -i "s/__wisp_version__/$WISP_VERSION/" "$OUT_FILE"
 
 
 #js files are inserted in reverse order
-sed -i "/__extra_libraries__/r $JAVSCRIPT_DIR/ftp.js" "$OUT_FILE"
 sed -i "/__extra_libraries__/r $JAVSCRIPT_DIR/tls_socket.js" "$OUT_FILE"
 sed -i "/__extra_libraries__/r $JAVSCRIPT_DIR/ws_polyfill.js" "$OUT_FILE"
 sed -i "/__extra_libraries__/r $JAVSCRIPT_DIR/websocket.js" "$OUT_FILE"

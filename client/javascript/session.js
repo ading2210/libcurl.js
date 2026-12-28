@@ -3,7 +3,7 @@ class CurlSession {
     check_loaded(true);
 
     this.options = options;
-    this.session_ptr = _session_create();
+    this.session_ptr = Module._session_create();
     this.active_requests = 0;
     this.event_loop = null;
     this.requests_list = [];
@@ -30,7 +30,7 @@ class CurlSession {
 
   set_connections(connections_limit, cache_limit, host_conn_limit=0) {
     this.assert_ready();
-    _session_set_options(this.session_ptr, connections_limit, cache_limit, host_conn_limit);
+    Module._session_set_options(this.session_ptr, connections_limit, cache_limit, host_conn_limit);
   }
 
   end_callback(request_id, error) {
@@ -60,7 +60,7 @@ class CurlSession {
       headers: js_headers_callback
     }
   
-    let request_ptr = c_func(_create_request, [
+    let request_ptr = c_func(Module._create_request, [
       url, request_id, this.data_callback_ptr, this.end_callback_ptr, this.headers_callback_ptr
     ]);
     return request_ptr;
@@ -68,9 +68,9 @@ class CurlSession {
 
   remove_request_now(request_ptr) {
     if (this.session_ptr) {
-      _session_remove_request(this.session_ptr, request_ptr);
+      Module._session_remove_request(this.session_ptr, request_ptr);
     }
-    _request_cleanup(request_ptr);
+    Module._request_cleanup(request_ptr);
     
     let request_index = this.requests_list.indexOf(request_ptr);
     if (request_index !== -1) {
@@ -88,8 +88,8 @@ class CurlSession {
 
   start_request(request_ptr) {
     this.assert_ready();
-    _session_add_request(this.session_ptr, request_ptr);
-    _session_perform(this.session_ptr);
+    Module._session_add_request(this.session_ptr, request_ptr);
+    Module._session_perform(this.session_ptr);
 
     this.active_requests++;
     this.requests_list.push(request_ptr);
@@ -104,9 +104,9 @@ class CurlSession {
   }
 
   event_loop_func() {
-    let libcurl_active = _session_get_active(this.session_ptr);
+    let libcurl_active = Module._session_get_active(this.session_ptr);
     if (libcurl_active || this.active_requests) {
-      _session_perform(this.session_ptr);
+      Module._session_perform(this.session_ptr);
     }
     else {
       clearInterval(this.event_loop);
@@ -118,7 +118,7 @@ class CurlSession {
     for (let request_ptr of this.requests_list) {
       this.remove_request_now(request_ptr);
     }
-    _session_cleanup(this.session_ptr);
+    Module._session_cleanup(this.session_ptr);
     this.session_ptr = null;
     Module.removeFunction(this.end_callback_ptr);
     Module.removeFunction(this.headers_callback_ptr);

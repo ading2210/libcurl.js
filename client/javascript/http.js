@@ -45,7 +45,7 @@ class HTTPSession extends CurlSession {
       let body_ptr = null; 
 
       let headers_callback = (stream) => {
-        let response_json = c_func_str(_http_get_info, [http_handle]);
+        let response_json = c_func_str(Module._http_get_info, [http_handle]);
         let response = this.constructor.create_response(stream, JSON.parse(response_json));
         
         if (params.redirect === "error" && response.status >= 300 && response.status < 400) {
@@ -56,7 +56,7 @@ class HTTPSession extends CurlSession {
       }
       let finish_callback = (error) => {
         if (body_ptr != null) {
-          _free(body_ptr);
+          Module._free(body_ptr);
           body_ptr = null;
         }
         if (http_handle == null) {
@@ -84,12 +84,12 @@ class HTTPSession extends CurlSession {
       let params_json = JSON.stringify(params);
       
       http_handle = this.stream_response(url, headers_callback, finish_callback, params.signal);
-      c_func(_http_set_options, [http_handle, params_json, body_ptr, body_length]);
+      c_func(Module._http_set_options, [http_handle, params_json, body_ptr, body_length]);
       if (this.cookie_filename && params.credentials !== "omit") {
-        c_func(_http_set_cookie_jar, [http_handle, this.cookie_filename]);
+        c_func(Module._http_set_cookie_jar, [http_handle, this.cookie_filename]);
       }
       if (params.proxy) {
-        c_func_str(_request_set_proxy, [http_handle, params.proxy]);
+        c_func_str(Module._request_set_proxy, [http_handle, params.proxy]);
       }
 
       this.start_request(http_handle);

@@ -14,7 +14,7 @@ jobs:
       - name: install deps
         run: | 
           sudo apt-get update
-          sudo apt-get install -y make cmake emscripten autoconf automake libtool pkg-config wget xxd python3-selenium python3-websockets
+          sudo apt-get install -y make cmake autoconf automake libtool pkg-config wget xxd
       
       - name: run build
         working-directory: ./client

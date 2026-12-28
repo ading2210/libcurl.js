@@ -27,16 +27,18 @@ class HeadersDict {
 }
 
 function allocate_str(str) {
-  return allocate(intArrayFromString(str), ALLOC_NORMAL);
+  return Module.stringToNewUTF8(str);
 }
 
 function allocate_array(array) {
-  return allocate(array, ALLOC_NORMAL);
+  let ptr = Module._malloc(array.length);
+  Module.HEAPU8.set(array, ptr);
+  return ptr;
 }
 
 function get_error_str(error_code) {
-  let error_ptr = _get_error_str(error_code);
-  return UTF8ToString(error_ptr);
+  let error_ptr = Module._get_error_str(error_code);
+  return Module.UTF8ToString(error_ptr);
 }
 
 function merge_arrays(arrays) {
@@ -92,7 +94,7 @@ function c_func(target, args=[]) {
 
   let ret = target(...args);
   for (let ptr of str_pointers) {
-    _free(ptr);
+    Module._free(ptr);
   }
 
   return ret;
@@ -101,8 +103,8 @@ function c_func(target, args=[]) {
 //additional wrapper to free any returned strings
 function c_func_str(target, args=[]) {
   let ptr = c_func(target, args);
-  let str = UTF8ToString(ptr);
-  _free(ptr);
+  let str = Module.UTF8ToString(ptr);
+  Module._free(ptr);
   return str;
 }
 

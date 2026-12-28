@@ -42,7 +42,8 @@ CURL* create_request(const char* url, int request_id, DataCallback data_callback
 
   curl_easy_setopt(http_handle, CURLOPT_PRIVATE, request_info);
   curl_easy_setopt(http_handle, CURLOPT_URL, url);
-  curl_easy_setopt(http_handle, CURLOPT_CAINFO_BLOB, cacert_blob);
+  curl_easy_setopt(http_handle, CURLOPT_CAINFO_BLOB, &cacert_blob);
+  curl_easy_setopt(http_handle, CURLOPT_CAPATH, NULL);
   curl_easy_setopt(http_handle, CURLOPT_BUFFERSIZE, 512*1024);
 
   //emscripten doesn't support tcp nodelay anyways

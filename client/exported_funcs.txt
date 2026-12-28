@@ -34,3 +34,4 @@ recv_from_socket
 send_to_socket
 
 free
+malloc

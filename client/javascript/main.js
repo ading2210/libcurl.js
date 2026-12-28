@@ -45,9 +45,9 @@ function get_version() {
   if (!wasm_ready) return null;
   if (version_dict) return version_dict;
 
-  let version_ptr = _get_version();
-  let version_str = UTF8ToString(version_ptr);
-  _free(version_ptr);
+  let version_ptr = Module._get_version();
+  let version_str = Module.UTF8ToString(version_ptr);
+  Module._free(version_ptr);
   version_dict = JSON.parse(version_str);
   version_dict.lib = libcurl_version;
   version_dict.wisp = wisp_version;
@@ -55,7 +55,7 @@ function get_version() {
 }
 
 function get_cacert() {
-  return UTF8ToString(_get_cacert());
+  return Module.UTF8ToString(Module._get_cacert());
 }
 
 function setup_main_session() {
@@ -65,7 +65,7 @@ function setup_main_session() {
 
 function main() {
   wasm_ready = true;
-  _init_curl();
+  Module._init_curl();
 
   if (!main_session && websocket_url) {
     setup_main_session();
@@ -88,17 +88,14 @@ function abort_callback(reason) {
 }
 
 function load_wasm(url) {
-  if (wasm_ready) return;
-
-  //skip this if we are running in single file mode
-  if (!wasmBinaryFile || !isDataURI(wasmBinaryFile)) {
-    wasmBinaryFile = url;
-    createWasm();
-    run();  
+  if (!wasm_started) {
+    //in single file mode the wasm is embedded and start_wasm is called automatically
+    if (url) wasmBinaryFile = url;
+    start_wasm();
   }
 
+  if (wasm_ready) return Promise.resolve();
   return new Promise((resolve, reject) => {
-    if (wasm_ready) return resolve();
     api.events.addEventListener("libcurl_load", () => {
       resolve();
     }, {once: true});

@@ -3,29 +3,37 @@
 set -e
 
 #path definitions
-OUT_DIR="${OUT_DIR:=out}"
-BUILD_DIR="build"
-C_DIR="libcurl"
-FRAGMENTS_DIR="fragments"
-JAVSCRIPT_DIR="javascript"
-WISP_CLIENT="wisp_client"
+BASE_DIR="$(realpath "$(dirname "$0")")"
+cd "$BASE_DIR"
+OUT_DIR="${OUT_DIR:=$BASE_DIR/out}"
+BUILD_DIR="$BASE_DIR/build"
+C_DIR="$BASE_DIR/libcurl"
+FRAGMENTS_DIR="$BASE_DIR/fragments"
+JAVSCRIPT_DIR="$BASE_DIR/javascript"
+WISP_CLIENT="$BASE_DIR/wisp_client"
 
-INCLUDE_DIR="$BUILD_DIR/curl-wasm/include/"
-LIB_DIR="$BUILD_DIR/curl-wasm/lib/"
+EMSDK_DIR="$BUILD_DIR/emsdk"
+INCLUDE_DIR="$BUILD_DIR/prefix/include/"
+LIB_DIR="$BUILD_DIR/prefix/lib/"
 OUT_FILE="$OUT_DIR/libcurl.js"
 ES6_FILE="$OUT_DIR/libcurl.mjs"
 MODULE_FILE="$OUT_DIR/emscripten_compiled.js"
 COMPILED_FILE="$OUT_DIR/emscripten_compiled.wasm"
 WASM_FILE="$OUT_DIR/libcurl.wasm"
 
+#setup emsdk
+if [ ! -d "$EMSDK_DIR" ]; then
+  tools/get_emsdk.sh
+fi
+#source "$EMSDK_DIR/emsdk_env.sh"
+
 #check last used emscripten version
 CURRENT_EMCC_VER="$(emcc --version)"
 LAST_EMCC_VER="$(cat "$BUILD_DIR/emcc_version.txt" || emcc --version)"
 if [ ! "$CURRENT_EMCC_VER" = "$LAST_EMCC_VER" ]; then
   echo "triggering a full rebuild since we're on a different emcc version"
-  rm -rf "$BUILD_DIR"
+  rm -rf "$BUILD_DIR/prefix" "$BUILD_DIR/src"
 fi
-mkdir -p "$BUILD_DIR"
 emcc --version > "$BUILD_DIR/emcc_version.txt"
 
 #read exported functions

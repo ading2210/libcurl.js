@@ -6,9 +6,9 @@ set -x
 set -e
 
 CORE_COUNT=$(nproc --all)
-PREFIX=$(realpath build/zlib-wasm)
+PREFIX=$(realpath build/prefix)
 
-cd build
+cd build/src
 rm -rf zlib
 git clone -b v1.3.2 --depth=1 https://github.com/madler/zlib
 cd zlib
@@ -16,10 +16,7 @@ cd zlib
 emconfigure ./configure --static
 emmake make "-j$CORE_COUNT"
 
-rm -rf "$PREFIX"
 mkdir -p "$PREFIX/include"
 mkdir -p "$PREFIX/lib"
 cp -r *.h "$PREFIX/include"
 cp -r *.a "$PREFIX/lib"
-
-cd ../../

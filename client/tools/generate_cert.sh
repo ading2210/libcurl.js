@@ -5,9 +5,9 @@
 set -e
 set -x
 
-CURL_PREFIX="$(realpath build/curl-wasm)"
+PREFIX="$(realpath build/prefix)"
 CACERT_FILE="$(realpath build/cacert.pem)"
-CACERT_HEADER="$CURL_PREFIX/include/cacert.h"
+CACERT_HEADER="$PREFIX/include/cacert.h"
 
 CACERT_DIR="$(dirname "$CACERT_FILE")"
 REPLACE_STR="$(echo "$CACERT_DIR" | tr '/-' '_')"

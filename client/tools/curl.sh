@@ -6,13 +6,9 @@ set -x
 set -e
 
 CORE_COUNT=$(nproc --all)
-PREFIX=$(realpath build/curl-wasm)
-MBEDTLS_PREFIX=$(realpath build/mbedtls-wasm)
-ZLIB_PREFIX=$(realpath build/zlib-wasm)
-BROTLI_PREFIX=$(realpath build/brotli-wasm)
-NGHTTP2_PREFIX=$(realpath build/nghttp2-wasm)
+PREFIX=$(realpath build/prefix)
 
-cd build
+cd build/src
 rm -rf curl
 git clone -b 8.23.0-patched --depth=1 https://github.com/ading2210/curl
 cd curl
@@ -24,15 +20,9 @@ emconfigure ./configure --host i686-linux \
   --enable-websockets --disable-ftp --disable-file --disable-gopher \
   --disable-imap --disable-mqtt --disable-pop3 --disable-rtsp \
   --disable-smb --disable-smtp --disable-telnet --disable-dict \
-  "--with-mbedtls=$MBEDTLS_PREFIX" "--with-zlib=$ZLIB_PREFIX" \
-  "--with-brotli=$BROTLI_PREFIX" "--with-nghttp2=$NGHTTP2_PREFIX"
+  "--with-mbedtls=$PREFIX" "--with-zlib=$PREFIX" \
+  "--with-brotli=$PREFIX" "--with-nghttp2=$PREFIX" \
+  "--prefix=$PREFIX"
 
 emmake make "-j$CORE_COUNT" CFLAGS="-O3" LIBS="-lbrotlicommon"
-
-rm -rf "$PREFIX"
-mkdir -p "$PREFIX/include"
-mkdir -p "$PREFIX/lib"
-cp -r include/curl "$PREFIX/include"
-cp lib/.libs/libcurl.a "$PREFIX/lib"
-
-cd ../../
+emmake make install

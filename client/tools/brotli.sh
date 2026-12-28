@@ -16,11 +16,11 @@ cd brotli
 emcmake cmake . -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=./installed
 cmake --build . --config Release --target install
 
-rm -rf $PREFIX
-mkdir -p $PREFIX
-cp -r installed/* $PREFIX
-rm -rf $PREFIX/bin
-rm -rf $PREFIX/share
-rm -rf $PREFIX/lib/pkgconfig
+rm -rf "$PREFIX"
+mkdir -p "$PREFIX"
+cp -r installed/* "$PREFIX"
+rm -rf "$PREFIX/bin"
+rm -rf "$PREFIX/share"
+rm -rf "$PREFIX/lib/pkgconfig"
 
 cd ../../

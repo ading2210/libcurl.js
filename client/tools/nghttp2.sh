@@ -13,12 +13,12 @@ rm -rf nghttp2
 git clone -b v1.70.0 --depth=1 https://github.com/nghttp2/nghttp2
 cd nghttp2
 
-rm -rf $PREFIX
-mkdir -p $PREFIX
+rm -rf "$PREFIX"
+mkdir -p "$PREFIX"
 
 autoreconf -fi
-emconfigure ./configure --host i686-linux --enable-static --disable-shared --enable-lib-only --prefix=$PREFIX
-emmake make -j$CORE_COUNT
+emconfigure ./configure --host i686-linux --enable-static --disable-shared --enable-lib-only "--prefix=$PREFIX"
+emmake make "-j$CORE_COUNT"
 make install
 
 cd ../../

@@ -24,15 +24,15 @@ emconfigure ./configure --host i686-linux \
   --enable-websockets --disable-ftp --disable-file --disable-gopher \
   --disable-imap --disable-mqtt --disable-pop3 --disable-rtsp \
   --disable-smb --disable-smtp --disable-telnet --disable-dict \
-  --with-mbedtls=$MBEDTLS_PREFIX --with-zlib=$ZLIB_PREFIX \
-  --with-brotli=$BROTLI_PREFIX --with-nghttp2=$NGHTTP2_PREFIX
+  "--with-mbedtls=$MBEDTLS_PREFIX" "--with-zlib=$ZLIB_PREFIX" \
+  "--with-brotli=$BROTLI_PREFIX" "--with-nghttp2=$NGHTTP2_PREFIX"
 
-emmake make -j$CORE_COUNT CFLAGS="-O3" LIBS="-lbrotlicommon"
+emmake make "-j$CORE_COUNT" CFLAGS="-O3" LIBS="-lbrotlicommon"
 
-rm -rf $PREFIX
-mkdir -p $PREFIX/include
-mkdir -p $PREFIX/lib
-cp -r include/curl $PREFIX/include
-cp lib/.libs/libcurl.a $PREFIX/lib
+rm -rf "$PREFIX"
+mkdir -p "$PREFIX/include"
+mkdir -p "$PREFIX/lib"
+cp -r include/curl "$PREFIX/include"
+cp lib/.libs/libcurl.a "$PREFIX/lib"
 
 cd ../../

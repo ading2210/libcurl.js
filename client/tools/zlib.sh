@@ -14,12 +14,12 @@ git clone -b v1.3.2 --depth=1 https://github.com/madler/zlib
 cd zlib
 
 emconfigure ./configure --static
-emmake make -j$CORE_COUNT
+emmake make "-j$CORE_COUNT"
 
-rm -rf $PREFIX
-mkdir -p $PREFIX/include
-mkdir -p $PREFIX/lib
-cp -r *.h $PREFIX/include
-cp -r *.a $PREFIX/lib
+rm -rf "$PREFIX"
+mkdir -p "$PREFIX/include"
+mkdir -p "$PREFIX/lib"
+cp -r *.h "$PREFIX/include"
+cp -r *.a "$PREFIX/lib"
 
 cd ../../

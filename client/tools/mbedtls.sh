@@ -10,7 +10,7 @@ PREFIX=$(realpath build/prefix)
 
 cd build/src
 rm -rf mbedtls
-git clone -b mbedtls-3.6.7 --recursive --depth=1 https://github.com/Mbed-TLS/mbedtls mbedtls
+git clone -b mbedtls-3.6.8 --recursive --depth=1 https://github.com/Mbed-TLS/mbedtls mbedtls
 cd mbedtls
 
 emmake make CFLAGS="-O3" no_test "-j$CORE_COUNT"

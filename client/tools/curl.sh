@@ -10,7 +10,7 @@ PREFIX=$(realpath build/prefix)
 
 cd build/src
 rm -rf curl
-git clone -b 8.23.0-patched --depth=1 https://github.com/ading2210/curl
+git clone -b 8.24.0-patched --depth=1 https://github.com/ading2210/curl
 cd curl
 
 autoreconf -fi

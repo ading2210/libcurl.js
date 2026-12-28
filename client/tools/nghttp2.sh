@@ -10,7 +10,7 @@ PREFIX=$(realpath build/prefix)
 
 cd build/src
 rm -rf nghttp2
-git clone -b v1.70.0 --depth=1 https://github.com/nghttp2/nghttp2
+git clone -b v1.72.0 --depth=1 https://github.com/nghttp2/nghttp2
 cd nghttp2
 
 autoreconf -fi

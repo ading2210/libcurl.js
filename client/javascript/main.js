@@ -105,6 +105,7 @@ function load_wasm(url) {
   });
 }
 
+err = console.warn.bind(console);
 Module.onRuntimeInitialized = main;
 Module.onAbort = abort_callback;
 

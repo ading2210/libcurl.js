@@ -27,8 +27,6 @@ This is a port of [libcurl](https://curl.se/libcurl/) to WebAssembly for use in 
 - [Project Structure](#project-structure)
 - [Copyright](#copyright)
 
-<small>Table of contents generated with [markdown-toc](http://ecotrust-canada.github.io/markdown-toc/).</small>
-
 ## Features:
 - Fetch compatible API
 - End to end encryption between the browser and the destination server
@@ -39,7 +37,7 @@ This is a port of [libcurl](https://curl.se/libcurl/) to WebAssembly for use in 
 - Use raw TLS sockets in the browser
 - Custom network transport support
 - Works inside web workers without needing special permissions or headers
-- Works in all major browsers (Chromium >= 64, Firefox >= 65, Safari >= 14)
+- Works in all major browsers (Chromium >= 85, Firefox >= 79, Safari >= 15)
 - Has the ability to create multiple independent sessions
 - Small footprint size (552KB after compression) and low runtime memory usage
 - Support for Brotli and gzip compressed responses
@@ -51,11 +49,10 @@ git clone https://github.com/ading2210/libcurl.js --recursive
 cd libcurl.js/client
 ./build.sh
 ```
-Make sure you have emscripten, git, and the various C build tools installed. The only OS supported for building libcurl.js is Linux. On Debian-based systems, you can run the following command to install all the dependencies:
+Make sure you have git and the various C build tools installed. The only OS supported for building libcurl.js is Linux. Emscripten will be automatically downloaded. On Debian-based systems, you can run the following command to install all the dependencies:
 ```
-sudo apt install python3 make cmake emscripten autoconf automake libtool pkg-config wget xxd jq
+sudo apt install python3 make cmake autoconf automake libtool pkg-config wget xxd jq
 ```
-Emscripten versions 3.1.6 and 3.1.72 have been tested and known to work. If you are using Debian 12 or Ubuntu 24.04, Emscripten 3.1.6 is what is provided in the distro's repository. 
 
 The build script will generate `client/out/libcurl.js` as well as `client/out/libcurl.mjs`, which is an ES6 module. You can supply the following arguments to the build script to control the build:
 - `release` - Use all optimizations.

@@ -131,7 +131,7 @@ class HTTPSession extends CurlSession {
   static create_response(response_data, response_info) {
     response_info.ok = response_info.status >= 200 && response_info.status < 300;
     response_info.statusText = status_messages[response_info.status] || "";
-    if (response_info.status === 204 || response_info.status === 205) {
+    if ([204, 205, 304].includes(response_info.status)) {
       response_data = null;
     }
 
